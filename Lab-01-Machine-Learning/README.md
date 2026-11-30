@@ -39,23 +39,30 @@ Notebook: [Lab01_Sentiment.ipynb](notebook/Lab01_Sentiment.ipynb)
 ### Testing with new sentences
 ![New sentence](screenshot/Lab01_screenshots/lab01_new_sentence.png)
 
-## Observations
-Logistic regression achieved an accuracy of 71.33%, while LinearSVC achieved 67.33%. Logistic Regression performed better. The difference is only 4%, which is not a large gap given that there were only 150 test sentences.
+##Observations
 
-The confusion matrix shows that the model correctly classified 50 negative and 57 positive sentences, but misclassified 23 negative sentences as positive and 20 positive sentences as negative. The negative class was slightly harder for the model to classify correctly.
+Logistic Regression had an accuracy of 71.33% compared to LinearSVC of 67.33%. Therefore Logistic Regression outperformed LinearSVC by a small margin of just 4%. With only 150 test sentences, this is not a major difference.
 
-In the word-frequency charts, the most frequent positive words were movie, film, good, great and the most frequent negative words were movie, film, bad, just. Words like "movie" and "film" appeared in both positive and negative reviews, and even "good" appeared 21 times in negative reviews, so frequent words alone do not separate the two classes well.
+The confusion matrix indicates that 50 negative and 57 positive sentences were accurately labelled. However 23 negative and 20 positive sentences were incorrectly labelled. Overall, it appears that the negative class was slightly more difficult to analyse.
 
-During preprocessing I noticed that numbers and punctuation were removed, and hyphenated words like "slow-moving" became "slowmoving".
+Common positive terms included: movie, film and good. Common negative terms were: movie, film, bad and just. Interestingly, positive and negative reviews can both include the words movie and film. Furthermore, good was also present in negative reviews; it was used 21 times. Thus simply analysing common terms is not an effective way to distinguish between positive and negative sentences.
 
-When I tested new sentences, the model predicted Positive for "This movie was absolutely wonderful!" and Negative for "The food was terrible and boring!". The predictions depend on the actual meaning of the sentences and may sometimes be incorrect because the model cannot fully understand context.
+Whilst analysing my data, I recognised that the text preprocessing stage stripped out numbers and punctuation. Hyphenated words such as slow-moving were analysed as one word (slowmoving).
 
-One limitation of Bag-of-Words is that it ignores word order and context. For example, it may treat "good" and "not good" similarly because it does not understand how the word "not" changes the meaning.
+Using my model, ‘This movie was absolutely wonderful!’ was labelled as Positive and ‘The food was terrible and boring!’ as Negative. Predictions are dependent on the semantic content of sentences and can on occasion be inaccurate as the model is unable to fully comprehend context.
 
-Challenges: I got NameError messages (for example neg_common, X_train_bow and re were not defined) because I ran cells in the wrong order or forgot an import. I fixed them by running the cells in order and adding import re.
+A drawback of Bag-of-Words is that it does not take into account the sequence of words or context. For instance, it may not recognise that the presence of the word ‘not’ alters the semantic value of ‘good’, and so fail to differentiate between ‘good’ and ‘not good’.
 
-## Learning Outcomes
-- I learned how to preprocess text data by removing unnecessary characters and converting text into numerical features using Bag-of-Words.
-- I understood the difference between fit_transform and transform because fit_transform learns the vocabulary from training data, while transform uses the same vocabulary to convert test data.
-- I learned to interpret accuracy, precision, recall, F1-score and the confusion matrix, where accuracy measures overall correctness, precision measures how many of the predicted positives were actually positive, recall measures how many actual positive cases are identified, and F1-score balances precision and recall.
-- I learned how to train, evaluate and compare different machine learning models, such as Logistic Regression and LinearSVC, to identify the better-performing model.
+Problems:
+
+I encountered NameErrors (such as when using the undefined variables neg_common, X_train_bow and re). This was due to me analysing cells out of order and/or failing to import required packages. To resolve these issues I ordered my cells appropriately and imported re.
+
+##Learning Outcomes
+
+I have learnt how to preprocess text and then utilise the Bag-of-words method to generate numerical values from text.
+
+I recognised that fit_transform analyses training data and creates a vocabulary. Transform then applies this vocabulary to analyse test data.
+
+I have learnt to analyse accuracy, precision, recall and F1-score. Accuracy reflects general accuracy. Precision displays the proportion of positive predictions that are indeed positive. Recall shows the proportion of positive instances that are successfully recognised. The F1-score is a harmonised version of precision and recall.
+
+I have learnt how to train, assess and contrast various machine learning models including Logistic Regression and LinearSVC. This has enabled me to establish which of these models performs most effectively.
