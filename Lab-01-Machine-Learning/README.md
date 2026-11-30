@@ -39,7 +39,7 @@ Notebook: [Lab01_Sentiment.ipynb](notebook/Lab01_Sentiment.ipynb)
 ### Testing with new sentences
 ![New sentence](screenshot/Lab01_screenshots/lab01_new_sentence.png)
 
-##Observations
+## Observations
 
 Logistic Regression had an accuracy of 71.33% compared to LinearSVC of 67.33%. Therefore Logistic Regression outperformed LinearSVC by a small margin of just 4%. With only 150 test sentences, this is not a major difference.
 
@@ -57,7 +57,7 @@ Problems:
 
 I encountered NameErrors (such as when using the undefined variables neg_common, X_train_bow and re). This was due to me analysing cells out of order and/or failing to import required packages. To resolve these issues I ordered my cells appropriately and imported re.
 
-##Learning Outcomes
+## Learning Outcomes
 
 I have learnt how to preprocess text and then utilise the Bag-of-words method to generate numerical values from text.
 
