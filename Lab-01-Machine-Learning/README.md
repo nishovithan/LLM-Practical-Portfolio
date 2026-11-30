@@ -18,24 +18,26 @@ Notebook: [Lab01_Sentiment.ipynb](notebook/Lab01_Sentiment.ipynb)
 ## Results and Evidence
 
 ### Data loading
-![Load data](screenshots/lab01_load_data.png)
+![Load data](screenshot/Lab01_screenshots/lab01_load_data.png)
 
 ### Preprocessing
-![Preprocessing](screenshots/lab01_preprocessing.png)
+![Preprocessing](screenshot/Lab01_screenshots/lab01_preprocessing.png)
 
 ### Data exploration
-![Examples](screenshots/lab01_explore_examples.png)
-![Positive words](screenshots/lab01_explore_words_pos.png)
-![Negative words](screenshots/lab01_explore_words_neg.png)
+![Examples](screenshot/Lab01_screenshots/lab01_explore_examples.png)
+![Positive and negative words](screenshot/Lab01_screenshots/lab01_explore_words_pos%20and%20neg.png)
+![Positive chart](screenshot/Lab01_screenshots/lab01_explore_words_pos%20chart.png)
+![Negative chart](screenshot/Lab01_screenshots/lab01_explore_words_neg%20chart.png)
 
 ### Model training
-![BOW and model](screenshots/lab01_bow_model.png)
+![BOW and model](screenshot/Lab01_screenshots/lab01_bow_model.png)
 
 ### Evaluation
-![Evaluation](screenshots/lab01_evaluation.png)
+![Evaluation](screenshot/Lab01_screenshots/lab01_evaluation.png)
+![Evaluation chart](screenshot/Lab01_screenshots/lab01_evaluation%20chart.png)
 
 ### Testing with new sentences
-![New sentence](screenshots/lab01_new_sentence.png)
+![New sentence](screenshot/Lab01_screenshots/lab01_new_sentence.png)
 
 ## Observations
 (write here)
