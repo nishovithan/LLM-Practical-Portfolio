@@ -44,11 +44,11 @@ Logistic regression achieved an accuracy of 71.33%, while LinearSVC achieved 67.
 
 The confusion matrix shows that the model correctly classified 50 negative and 57 positive sentences, but misclassified 23 negative sentences as positive and 20 positive sentences as negative. The negative class was slightly harder for the model to classify correctly.
 
-In the word-frequency charts, the most frequent positive words were [movie, film, good, great] and the most frequent negative words were [movie, film, bad, just]. Words like "movie" and "film" appeared in both positive and negative reviews, and even "good" appeared 21 times in negative reviews, so frequent words alone do not separate the two classes well.
+In the word-frequency charts, the most frequent positive words were movie, film, good, great and the most frequent negative words were movie, film, bad, just. Words like "movie" and "film" appeared in both positive and negative reviews, and even "good" appeared 21 times in negative reviews, so frequent words alone do not separate the two classes well.
 
 During preprocessing I noticed that numbers and punctuation were removed, and hyphenated words like "slow-moving" became "slowmoving".
 
-When I tested new sentences, the model predicted [positive/negative] for "[first sentence]" and [positive/negative] for "[second sentence]". The predictions depend on the actual meaning of the sentences and may sometimes be incorrect because the model cannot fully understand context.
+When I tested new sentences, the model predicted Positive for "This movie was absolutely wonderful!" and Negative for "The food was terrible and boring!". The predictions depend on the actual meaning of the sentences and may sometimes be incorrect because the model cannot fully understand context.
 
 One limitation of Bag-of-Words is that it ignores word order and context. For example, it may treat "good" and "not good" similarly because it does not understand how the word "not" changes the meaning.
 
@@ -58,4 +58,4 @@ Challenges: I got NameError messages (for example neg_common, X_train_bow and re
 - I learned how to preprocess text data by removing unnecessary characters and converting text into numerical features using Bag-of-Words.
 - I understood the difference between fit_transform and transform because fit_transform learns the vocabulary from training data, while transform uses the same vocabulary to convert test data.
 - I learned to interpret accuracy, precision, recall, F1-score and the confusion matrix, where accuracy measures overall correctness, precision measures how many of the predicted positives were actually positive, recall measures how many actual positive cases are identified, and F1-score balances precision and recall.
-- I learned how to train, evaluate and compare different machine learning models, such as Logistic Regression and LinearSVC, to identify the better-performing model.)
+- I learned how to train, evaluate and compare different machine learning models, such as Logistic Regression and LinearSVC, to identify the better-performing model.
