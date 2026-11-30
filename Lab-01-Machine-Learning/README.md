@@ -55,8 +55,6 @@ One limitation of Bag-of-Words is that it ignores word order and context. For ex
 Challenges: I faced text preprocessing and model evaluation errors, which I solved by checking the code, correcting the preprocessing steps and running the model again.)
 
 ## Learning Outcomes
-(## Learning Outcomes
-
 - I learned how to preprocess text data by removing unnecessary characters and converting text into numerical features using Bag-of-Words.
 - I understood the difference between fit_transform and transform because fit_transform learns the vocabulary from training data, while transform uses the same vocabulary to convert test data.
 - I learned to interpret accuracy, precision, recall, F1-score and the confusion matrix, where accuracy measures overall correctness, precision measures correct positive predictions, recall measures how many actual positive cases are identified, and F1-score balances precision and recall.
