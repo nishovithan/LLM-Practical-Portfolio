@@ -1,20 +1,16 @@
-# Lab 05: Retrieval-Augmented Generation (RAG) with LangChain, ChromaDB, Ollama & Streamlit
+## Lab 05: Retrieval-Augmented Generation (RAG) using LangChain, ChromaDB, Ollama & Streamlit
 
-## Course & Module
-- **Course:** PUSL 3205 — Large Language Models and Generative AI
-- **Topic:** Retrieval-Augmented Generation (RAG) with LangChain, ChromaDB, Ollama & Streamlit
+Course & Module
+Course: PUSL 3205 – Large Language Models and Generative AI Module: Retrieval-Augmented Generation (RAG) using LangChain, ChromaDB, Ollama & Streamlit
 
-## Environment & Models
-- **Virtual Environment:** `rag_env` (Python 3.12) with dependencies saved in `requirements.txt` (`langchain`, `langchain-community`, `langchain-ollama`, `langchain-chroma`, `chromadb`, `streamlit`, `pymupdf`, etc.)
-- **Embedding Model:** `qwen3-embedding:0.6b` via Ollama
-- **LLM:** `llama3.2:3b` via Ollama
-- **Vector Database:** Local persistent ChromaDB (`chroma_db/`)
+Environment & Models
+Virtual Environment: ‘rag_env’, with Python version 3.12. Requirements details are listed in ‘requirements.txt’. Packages include: langchain, langchain-community, langchain-ollama and langchain-chroma, together with chromadb, streamlit, pymupdf etc. Embedding: qwen3-embedding:0.6b (Ollama) LLM: llama3.2:3b (Ollama) Vector Database: Self-hosted ChromaDB within ‘chroma_db/’ directory.
 
-## Implementation Summary
-- **Ingestion (`ingest.py`):** Loads PDF documents from `data/` using `PyMuPDFLoader`, splits text into chunks (`RecursiveCharacterTextSplitter`), generates embeddings with `qwen3-embedding:0.6b`, and indexes them into ChromaDB.
-- **RAG Pipeline (`rag_pipeline.py`):** Retrieves relevant chunks from ChromaDB and generates grounded responses using `llama3.2:3b`.
-- **Streamlit Chat App (`app.py`):** Interactive chat assistant supporting multi-PDF upload, indexing new PDFs on demand, and answering questions from uploaded documents.
+Implementation
+Ingestion (ingest.py): Utilises ‘PyMuPDFLoader’ to import data from ‘data/’. Text is then divided into sections using ‘RecursiveCharacterTextSplitter’. Embeddings are created for these sections and stored within ChromaDB using the ‘qwen3-embedding:0.6b’ model.
+RAG Pipeline (rag_pipeline.py): Relevant text sections are fetched from ChromaDB and then used to create well-informed outputs using the ‘llama3.2:3b’ model.
+Streamlit Chat Application (app.py): Enables users to upload multiple PDFs, index further PDFs and query the contents of the up-loaded PDFs.
+Key Insights and Constraints
 
-## Key Observations & Limitations
-- Local RAG with `llama3.2:3b` and `qwen3-embedding:0.6b` answers grounded questions locally without sending documents to external APIs.
-- Fixed-size chunking and `top-k` dense retrieval can occasionally miss specific sections (such as full module tables or degree lists across multi-page PDFs), motivating advanced RAG techniques like hybrid search, reranking, or hierarchical chunking.
+By using ‘llama3.2:3b’ and ‘qwen3-embedding:0.6b’, RAG can provide well-informed local responses to queries without having to share uploaded documents with external APIs.
+Whilst constant-length sectioning and top-k similarity-based searches can be effective, they sometimes fail to identify desired information (such as entire module or degree lists that may span several pages within a PDF). Consequently, more sophisticated RAG methods including hybrid search, re-ranking and nested sectioning can be beneficial.
