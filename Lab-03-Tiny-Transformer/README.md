@@ -1,20 +1,14 @@
-# Lab 03: Character-Level Tiny Transformer from Scratch
+Lab 03 – From Scratch, Character-Level Tiny Transformer
 
-## Course & Module
-- **Course:** PUSL 3205 — Large Language Models and Generative AI
-- **Topic:** Autoregressive Character-Level Transformer Architecture & Training
+Course & Module PUSL 3205 – Large Language Models and Generative AI Autoregressive Character level Transformer and Training
 
-## Environment & Dataset
-- **Virtual Environment:** `.venv` (Python 3.12) with PyTorch
-- **Dataset:** `roneneldan/TinyStories` (character-level tokenization)
-- **Model:** Custom `TinyTransformer` (`424,267` trainable parameters)
+Environment & Data
+Python 3.12 Virtual Environment (.venv) with PyTorch installed.
+roneneldan/TinyStories dataset with character level tokenisation.
+Unique ‘TinyTransformer’ model with 424,267 parameters.
 
-## Implementation Summary
-- **Notebook (`tiny_transformer.ipynb`):** Implements token & positional embeddings, causal multi-head self-attention blocks, feed-forward layers, training loop, and autoregressive text generation.
-- **Saved Artifacts:**
-  - Model checkpoint: `results/tiny_transformer.pt`
-  - Training loss visualization: `results/loss_curve.png`
+Notes on Implementation The notebook (tiny_transformer.ipynb) includes components for; the embedding layers (token and position), causal multi-head self-attention, dense (feed forward) layers, model training and autoregressive text generation. Model and training loss data was saved as; Model file: results/tinny_transformer.pt Training loss plot: results/loss_curve.png
+Interesting Points and Constraints
 
-## Key Observations & Limitations
-- Character-level tokenization keeps the vocabulary compact and demonstrates next-token prediction from scratch, though it requires longer sequence contexts than subword tokenizers (BPE/WordPiece) to capture semantics.
-- Training loss steadily decreases across steps, producing coherent short-story continuations within the `424K`-parameter budget.
+Character-level tokenisation produces a relatively small vocabulary. Furthermore, it enables true-from-scratch prediction of subsequent tokens. However, compared to subword tokenisers (such as BPE and WordPiece), increased context window size is needed to sufficiently represent meaning.
+Training loss progressively reduced. Despite only having 424K parameters, the model successfully generated sensible extensions to input short stories.
