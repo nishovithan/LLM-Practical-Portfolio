@@ -1,4 +1,4 @@
-Lab 03 – From Scratch, Character-Level Tiny Transformer
+## Lab 03 – From Scratch, Character-Level Tiny Transformer
 
 Course & Module PUSL 3205 – Large Language Models and Generative AI Autoregressive Character level Transformer and Training
 
