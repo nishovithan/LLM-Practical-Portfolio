@@ -1,19 +1,18 @@
-# Lab 06: Building a Tool-Using AI Agent with Ollama, Memory, RAG & Workflow Automation
+## Lab 06 – Constructing A Tool-Using AI Agent (with Ollama, Memory & Workflow Automation)
 
-## Course & Module
-- **Course:** PUSL 3205 — Large Language Models and Generative AI
-- **Topic:** Tool-Using AI Agents, Short-Term & SQLite Long-Term Memory, RAG Integration, Google Calendar API & n8n Workflows
+Course & Module
+PUSL 3205: Large Language and Generative AI.
+Module: Tool-Using AI Agents; Short and Long Term (SQLite) Memory; RAG; Google Calendar API alongside n8n Workflow Automation.
 
-## Environment & Models
-- **Virtual Environment:** `rag_env` (Python 3.12) in `../Lab-05-RAG/rag_env` with `langchain`, `langchain-ollama`, `langchain-chroma`, `pyautogui`, `pygetwindow`, and `psutil`
-- **LLM:** `llama3.2:3b` via Ollama
-- **Embedding Model:** `qwen3-embedding:0.6b` via Ollama (connected to Lab 5 ChromaDB vector store)
+Environment and Models
+Environment: Python 3.12 ‘rag_env’ Virtual Environment at `../Lab-05-RAG/rag_env`. Packages include langchain, langchain-ollama, langchain-chroma and pyautogui, pygetwindow and psutil.
+LLM: llama3.2:3b (Ollama).
+Embedding Model: qwen3-embedding:0.6b (Ollama), linked to Lab 5’s ChromaDB vector database.
 
-## Implementation Summary
-- **Multi-Tool Desktop Agent (`agent_tools.py`):** Implements tool calling with `llama3.2:3b` for Windows Calculator, current date/time, Notepad automation, directory file search, text file creation, and system specifications.
-- **Memory & RAG Agent (`mem_rag_agent.py`):** Combines short-term session history, persistent SQLite long-term memory (`student_memory.db`), a `search_student_memory` tool, a `search_university_knowledge` RAG tool over the NSBM Computing Awards Handbook, and a calculator tool.
-- **Calendar & n8n Automation (Parts D & E):** Covers Google Calendar API & OAuth setup along with local Docker-hosted `n8n` (`localhost:5678`) workflows connecting `Ollama Chat Model`, `Simple Memory`, and Google Calendar tools.
-
-## Key Observations & Limitations
-- Smaller local models (`llama3.2:3b`) sometimes emit wrapped or text-formatted JSON tool calls, requiring argument normalization and JSON fallback handling in Python.
-- Combining SQLite memory with RAG and external tools makes local agents helpful for personal and academic workflows, while strict retrieval thresholds and multi-step tool orchestration benefit from careful prompt and retriever tuning.
+Design Overview Multi-Tool Desktop Agent (agent_tools.py) A tool invoking agent which uses the llama3.2:3b LLM to interface with Windows Calculator, date/time, Notepad, file directory search, text file production and machine specification.
+Memory and RAG agent (mem_rag_agent.py)
+An agent utilising both short term and SQLite long-term memory (student_memory.db). This also includes a search_student_memory function, alongside a search_university_knowledge RAG function which draws upon the NSBM Computing Awards Handbook and a calculator tool.
+Calendar and n8n automation (Parts D and E) Google Calendar API and its OAuth authentication. Local Docker hosted n8n application (accessible at localhost:5678) which links together the Ollama Chat Model, Simple Memory and Google Calendar tools within its workflow(s).
+Key Points and Issues
+Although compact local models such as llama3.2:3b can on occasion return ‘pretty printed’ JSON when invoking tools, arguments need to be standardised and there should also be a mechanism for defaulting to JSON.
+Whilst local agents can effectively utilise SQLite, RAG and external tools, precise control of the RAG retrieval process and the coordination of multiple tools is improved by diligently optimising prompts and retrievers.
