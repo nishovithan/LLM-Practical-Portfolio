@@ -3,3 +3,6 @@ venv/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+Lab-05-RAG/rag_env/
+rag_env/
